@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>9-sinf Informatika | 7.05 Hujjatlashtirish va 7.06 Baholash</title>
+  <style>
+    /* ==========================================================================
+       1. DIZAYN O'ZGARUVCHILARI VA RANG PALITRASI (LIGHT & DARK MODE)
+       ========================================================================== */
+    :root {
+      --bg-primary: #f4f7fb;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #eef3fa;
+      --bg-card-hover: #f8fafd;
+      --text-primary: #132238;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #dbe4f0;
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --accent-soft: #dbeafe;
+      --accent-orange: #ea580c;
+      --accent-orange-soft: #ffedd5;
+      --accent-emerald: #059669;
+      --accent-emerald-soft: #d1fae5;
+      --accent-purple: #7c3aed;
+      --accent-purple-soft: #ede9fe;
+      --accent-rose: #e11d48;
+      --accent-rose-soft: #ffe4e6;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --notebook-line: #cbd5e1;
+      --notebook-margin: #f87171;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-tertiary: #1e293b;
+      --bg-card-hover: #1a2436;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #293548;
+      --accent-primary: #3b82f6;
+      --accent-primary-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-orange: #fb923c;
+      --accent-orange-soft: rgba(251, 146, 60, 0.18);
+      --accent-emerald: #34d399;
+      --accent-emerald-soft: rgba(52, 211, 153, 0.18);
+      --accent-purple: #a78bfa;
+      --accent-purple-soft: rgba(167, 139, 250, 0.18);
+      --accent-rose: #fb7185;
+      --accent-rose-soft: rgba(251, 113, 133, 0.18);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.55);
+      --notebook-line: #334155;
+      --notebook-margin: #ef4444;
+    }
+
+    /* ==========================================================================
+       2. ASOSIY STILLAR VA TIPOGRAFIYA
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.68;
+      font-size: 16px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    ul, ol {
+      padding-left: 1.4rem;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 0.55rem;
+    }
+
+    strong {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       3. YUQORI PANEL (HEADER) VA NAVIGATSIYA
+       ========================================================================== */
+    .top-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 1.5rem 1.25rem 1.25rem;
+      position: relative;
+      border-bottom: 3px solid var(--accent-orange);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .brand-badge span {
+      font-size: 1.25rem;
+      color: #ffffff;
+    }
+
+    .title-group h1 {
+      color: #ffffff;
+      font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+      margin-bottom: 0.25rem;
+    }
+
+    .title-group p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .theme-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Sticky Tabs Bar */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-tabs {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0.6rem 1rem;
+      gap: 0.5rem;
+      scrollbar-width: thin;
+    }
+
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover {
+      background-color: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .nav-tab.active {
+      background-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: inherit;
+    }
+
+    .nav-tab:not(.active) .tab-badge {
+      background: var(--bg-tertiary);
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       4. ASOSIY KONTENT KONTEYNERI VA KARTALAR
+       ========================================================================== */
+    .main-container {
+      max-width: 1200px;
+      margin: 1.75rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeSlideIn 0.35s ease forwards;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .card-header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.5rem;
+    }
+
+    .pill-orange { background: var(--accent-orange-soft); color: var(--accent-orange); }
+    .pill-blue { background: var(--accent-soft); color: var(--accent-primary); }
+    .pill-emerald { background: var(--accent-emerald-soft); color: var(--accent-emerald); }
+    .pill-purple { background: var(--accent-purple-soft); color: var(--accent-purple); }
+
+    /* Callout boxes */
+    .callout {
+      border-left: 4px solid var(--accent-primary);
+      background-color: var(--bg-tertiary);
+      padding: 1.15rem 1.35rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout.orange { border-left-color: var(--accent-orange); }
+    .callout.emerald { border-left-color: var(--accent-emerald); }
+    .callout.purple { border-left-color: var(--accent-purple); }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       5. JADVAL (7.03-JADVAL) VA GRID TIZIMLARI
+       ========================================================================== */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      margin: 1.25rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 700;
+      padding: 0.95rem 1.1rem;
+      border-bottom: 2px solid var(--border-color);
+      font-size: 0.95rem;
+    }
+
+    td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: top;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: var(--bg-card-hover);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+      margin: 1.25rem 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .doc-item-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      transition: var(--transition);
+    }
+
+    .doc-item-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+    }
+
+    .doc-item-card h4 {
+      font-size: 1.02rem;
+      margin-bottom: 0.45rem;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* ==========================================================================
+       6. INTERAKTIV HUJJATLAR SOLISHTIRISH VIDJETI (VENN / FILTER)
+       ========================================================================== */
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .matrix-chip {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: var(--transition);
+    }
+
+    .matrix-chip[data-scope="both"] {
+      border-left: 4px solid var(--accent-purple);
+      background: var(--accent-purple-soft);
+    }
+
+    .matrix-chip[data-scope="tech"] {
+      border-left: 4px solid var(--accent-primary);
+    }
+
+    .matrix-chip[data-scope="user"] {
+      border-left: 4px solid var(--accent-emerald);
+    }
+
+    .scope-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       7. ZINAPOYA MODELI (INTERAKTIV SVG / BLOKLAR)
+       ========================================================================== */
+    .staircase-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: var(--bg-tertiary);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--accent-primary);
+      margin: 1rem 0;
+    }
+
+    .step-node {
+      flex: 1 1 130px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      position: relative;
+    }
+
+    .step-node.active-step {
+      border: 2px solid var(--accent-orange);
+      background: var(--accent-orange-soft);
+      color: var(--accent-orange);
+    }
+
+    /* ==========================================================================
+       8. KONSPEKT (DAFTAR KO'RINISHI)
+       ========================================================================== */
+    .notebook-sheet {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem 2rem 2rem 3.5rem;
+      position: relative;
+      box-shadow: var(--shadow-md);
+      background-image: linear-gradient(to bottom, transparent 96%, var(--notebook-line) 97%);
+      background-size: 100% 2.1rem;
+      line-height: 2.1rem;
+    }
+
+    .notebook-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 2.5rem;
+      width: 2px;
+      background-color: var(--notebook-margin);
+    }
+
+    .notebook-sheet h3 {
+      color: var(--accent-primary);
+      margin-top: 0.5rem;
+      margin-bottom: 0.3rem;
+      font-size: 1.15rem;
+    }
+
+    .notebook-sheet p, .notebook-sheet li {
+      margin-bottom: 0.2rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       9. TEST VA AMALIY MASHQ INTERFEYSI
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--border-color);
+    }
+
+    .btn-emerald {
+      background: var(--accent-emerald);
+      color: #ffffff;
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--bg-tertiary);
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-pill {
+      background: var(--bg-secondary);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1px solid var(--border-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .question-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .question-card.answered-correct {
+      border-color: var(--accent-emerald);
+      box-shadow: 0 0 0 2px var(--accent-emerald-soft);
+    }
+
+    .question-card.answered-wrong {
+      border-color: var(--accent-rose);
+      box-shadow: 0 0 0 2px var(--accent-rose-soft);
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .q-num {
+      background: var(--accent-primary);
+      color: #ffffff;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-primary);
+    }
+
+    .option-label:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-tertiary);
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 0.25rem;
+      accent-color: var(--accent-primary);
+      transform: scale(1.15);
+    }
+
+    .option-label.correct-opt {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .option-label.wrong-opt {
+      background: var(--accent-rose-soft);
+      border-color: var(--accent-rose);
+    }
+
+    .explanation-box {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tertiary);
+      border-left: 3px solid var(--accent-primary);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .result-banner {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .result-banner.visible {
+      display: flex;
+    }
+
+    .score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 3px solid #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.65rem;
+    }
+
+    .score-circle span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+
+    /* Amaliy mashq elementlari */
+    .lab-select {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      cursor: pointer;
+    }
+
+    .lab-feedback {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .lab-feedback.ok {
+      display: block;
+      background: var(--accent-emerald-soft);
+      color: var(--accent-emerald);
+      border: 1px solid var(--accent-emerald);
+    }
+
+    .lab-feedback.err {
+      display: block;
+      background: var(--accent-rose-soft);
+      color: var(--accent-rose);
+      border: 1px solid var(--accent-rose);
+    }
+
+    /* Toast bildirishnoma (alert() o'rniga) */
+    .toast-box {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.9rem 1.35rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--accent-emerald);
+      z-index: 999;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.3s ease;
+      max-width: 340px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .toast-box.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Print stillari (Konspektni chop etish uchun) */
+    @media print {
+      .top-header, .nav-wrapper, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .notebook-sheet {
+        box-shadow: none;
+        border: 1px solid #999;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 1.2rem; }
+      .notebook-sheet { padding: 1.25rem 1.25rem 1.25rem 2.3rem; }
+      .notebook-sheet::before { left: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       YUQORI SARLAVHA VA MAVZU PANELI
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <div class="brand-badge">
+          <span>9</span>
+          SINF
+        </div>
+        <div class="title-group">
+          <h1>7.05 Hujjatlashtirish va 7.06 Baholash</h1>
+          <p>Informatika va axborot texnologiyalari • Tizimni joriy etish, hujjatlashtirish va texnik xizmat ko‘rsatish</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-btn" aria-label="Mavzuni almashtirish">
+          <span id="themeIcon">🌙</span>
+          <span id="themeText">Tungi rejim</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       INTERAKTIV NAVIGATSIYA TABLARI
+       ======================================================================== -->
+  <nav class="nav-wrapper" aria-label="Dars bo‘limlari">
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-target="sec-nazariya">
+        📘 Nazariya <span class="tab-badge">Asoslar</span>
+      </button>
+      <button class="nav-tab" data-target="sec-konspekt">
+        📓 Konspekt <span class="tab-badge">Daftar uchun</span>
+      </button>
+      <button class="nav-tab" data-target="sec-test1">
+        🎯 1-Guruh Testi <span class="tab-badge">100 ball</span>
+      </button>
+      <button class="nav-tab" data-target="sec-test2">
+        🚀 2-Guruh Testi <span class="tab-badge">100 ball</span>
+      </button>
+      <button class="nav-tab" data-target="sec-amaliy">
+        🧪 Amaliy Mashq <span class="tab-badge">100 ball</span>
+      </button>
+      <button class="nav-tab" data-target="sec-uyga">
+        🏠 Uyga Vazifa <span class="tab-badge">3 bosqich</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       ASOSIY KONTENT MAYDONI
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ======================================================================
+         1-BO'LIM: CHUQUR NAZARIY ASOSLAR
+         ====================================================================== -->
+    <section id="sec-nazariya" class="section-panel active">
+      
+      <!-- 1.1 Tizimni qo'llash (tatbiq etish) usullari -->
+      <div class="card">
+        <span class="section-pill pill-blue">Kirish va Tatbiq Etish • 7.03-jadval</span>
+        <h2>1. Yangi axborot tizimini qo‘llash (joriy etish) usullari</h2>
+        <p>
+          Axborot tizimi ishlab chiqilib, sinovdan o‘tkazilgandan so‘ng uni tashkilot faoliyatiga tatbiq etish (eski tizimdan yangisiga o‘tish) bosqichi boshlanadi. Har bir tashkilot o‘z ko‘lami, xavf darajasi va byudjetiga qarab <strong>4 ta asosiy qo‘llash usulidan</strong> birini tanlaydi:
+        </p>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Qo‘llash usuli</th>
+                <th style="width: 28%;">Mohiyati va ishlash tartibi</th>
+                <th style="width: 25%;">Afzalliklari</th>
+                <th style="width: 25%;">Kamchiliklari</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Tajriba tariqasida qo‘llash</strong><br><small>(Pilot running)</small></td>
+                <td>Yangi tizim tashkilotning faqat <strong>bitta bo‘limida</strong> tekshiruvdan o‘tadi va sinab ko‘riladi. Sinov muvaffaqiyatli o‘tsagina, tizim butun tashkilotda to‘liq joriy etiladi.</td>
+                <td>
+                  • Muammo yuzaga kelsa, u faqat bitta bo‘limga ta’sir qiladi (tizimning har bir funksiyasi to‘liq sinaladi).<br>
+                  • Sinovda qatnashgan xodimlar keyinchalik qolgan xodimlarni o‘qitadi va tayyorlaydi.
+                </td>
+                <td>
+                  • Agar jiddiy muammo yuzaga kelsa, sinov o‘tkazilgan bo‘limda <strong>ma’lumotlar zaxirasi bo‘lmaydi</strong>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Bevosita o‘tish</strong><br><small>(Direct changeover)</small></td>
+                <td>Eski tizim butunlay to‘xtatiladi va bir vaqtning o‘zida yangi tizim ishga tushiriladi.</td>
+                <td>
+                  • O‘zgartirish juda oson.<br>
+                  • Eng kam vaqt va eng kam harakat (resurs) talab etadi.
+                </td>
+                <td>
+                  • Eng xavfli usul: yangi tizimda xato yuz bersa, <strong>ma’lumotlar yo‘qotilishi mumkin</strong>.<br>
+                  • Zaxira nusxasi (eski tizim tayanchi) yo‘q.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Bosqichma-bosqich o‘tish</strong><br><small>(Phased implementation)</small></td>
+                <td>Yangi tizim modullar yoki bo‘limlar kesimida sekin-asta, eski tizim o‘rnini to‘liq bosguniga qadar bosqichma-bosqich joriy qilinadi.</td>
+                <td>
+                  • Foydalanuvchilarga yangi tizim bilan asta-sekin tanishish imkonini beradi.<br>
+                  • Har bir bosqichda xodimlarga alohida mashg‘ulot o‘tish mumkin.
+                </td>
+                <td>
+                  • Agar tizimning biror qismida xato yuz bersa, zaxira mavjud emasligi sababli <strong>ma’lumotlar yo‘qotiladi</strong>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. Parallel ishga tushirish</strong><br><small>(Parallel running)</small></td>
+                <td>Yangi tizim ishga tushiriladi va talab etilgan darajada ishlayotgani aniq bo‘lmaguncha eski tizim u bilan <strong>yonma-yon</strong> ishlaydi.</td>
+                <td>
+                  • Eng xavfsiz usul: yangi tizimda muammo bo‘lsa, eski tizim zaxira sifatida ishlayveradi.<br>
+                  • Ikkala tizim natijalarini solishtirib to‘g‘rilikni tekshirish mumkin.
+                </td>
+                <td>
+                  • Ma’lumotlarni ham eski, ham yangi tizimga kiritish kerakligi sababli <strong>uzoq vaqt, katta mehnat va ancha qimmat</strong> xarajat talab etadi.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 1.2 7.05 Hujjatlashtirish -->
+      <div class="card">
+        <span class="section-pill pill-orange">7.05-mavzu • Tizim Hujjatlari</span>
+        <h2>2. Hujjatlashtirish va uning turlari</h2>
+        <p>
+          Tashkilotga axborot tizimini qo‘llab-quvvatlash uchun ikki xil hujjat talab etiladi: tizimning har bir qismi ichkaridan qanday ishlashini ta’riflovchi <strong>texnik qo‘llanma</strong> va foydalanuvchilarga undan qanday foydalanishni tushuntiruvchi <strong>foydalanuvchi qo‘llanmasi</strong>.
+        </p>
+
+        <div class="callout orange">
+          <div class="callout-title">💡 Muhim qoida: Qo‘llanmalar qachon yaratiladi?</div>
+          <p style="margin:0;">
+            Qo‘llanmalar tizim bitgandan keyin emas, balki <strong>tizim ishlab chiqilayotgan vaqtda</strong> yaratilishi kerak. Bu, ayniqsa, <strong>texnik qo‘llanma</strong> uchun o‘ta muhim. Chunki yechim ustida bir nechta dasturchi va mutaxassis ishlaydi; jamoaga aloqador har bir shaxs boshqalar ayni damda nima qilayotganini aniq bilishi shart.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Texnik hujjatlar -->
+          <div>
+            <h3 style="color: var(--accent-primary); margin-bottom: 0.85rem;">⚙️ A. Texnik hujjatlar (Technical Documentation)</h3>
+            <p style="font-size: 0.92rem;">Texnik xodimga tizimni yangilash yoki undagi muammoni hal qilish uchun zarur bo‘ladigan yechim haqidagi barcha ichki ma’lumotlarni o‘z ichiga oladi:</p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div class="doc-item-card">
+                <h4>1. Tizimning maqsadi</h4>
+                <p style="margin:0; font-size:0.9rem;">Mijoz bilan kelishilgan holda tizim hal qiladigan muammoning ta’rifi. Bu yechim miqyosini o‘lchash vositasini beradi.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>2. Tizim cheklovlari</h4>
+                <p style="margin:0; font-size:0.9rem;">Texnik-iqtisodiy baholash natijasida yakuniy narx yoki muddatga ta’sir qilgani sababli loyihaga kiritilmagan (tatbiq etilmagan) dastlabki talablar ro‘yxati.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>3. Tizim blok-sxemalari (Tizim arxitekturasi)</h4>
+                <p style="margin:0; font-size:0.9rem;">To‘liq ma’lumot tizimining mantiqiy tuzilishi va qismlararo oqimini aks ettiruvchi grafik chizmalar.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>4. Dastur kodi va 5. Izohlar (Comments)</h4>
+                <p style="margin:0; font-size:0.9rem;">Ixtiyoriy qo‘llanilgan dasturlash tafsilotlari va har bir kod satri nima vazifa bajarishini tushuntiruvchi ichki izohlar.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>6. Qo‘llangan o‘zgaruvchan qiymatlar ro‘yxati</h4>
+                <p style="margin:0; font-size:0.9rem;">O‘zgaruvchi nomi, qo‘llanish sababi va ma’lumot turini o‘z ichiga oladi. Ikki maqsadga xizmat qiladi: texnik xizmatda yordam berish va <strong>o‘zgaruvchilar nomi qaytarilmasligini</strong> ta’minlash.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>7. Fayl tuzilmasi</h4>
+                <p style="margin:0; font-size:0.9rem;">Fayllardagi barcha kataklarning ma’lumot turlari va fayllar (yoki relyatsion jadvallar) o‘rtasidagi bog‘liqlikni belgilaydi. Kelajakda tuzilmani o‘zgartirish uchun zarur.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>8. Qurilma va dasturiy ta’minotga talablar</h4>
+                <p style="margin:0; font-size:0.9rem;">Serverlar, tashqi qurilmalar, xotira hajmi (zaxira fayllari bilan), tarmoq, terminallar bog‘liqligi hamda xarid qilingan/o‘zgartirilgan/yozilgan dasturlar uchun <strong>minimal texnik talablar</strong>.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4>9. Validatsiya amallari</h4>
+                <p style="margin:0; font-size:0.9rem;">Kiruvchi ma’lumotlarni tekshirishda qo‘llaniladigan tekshiruv qoidalari va turli sinov usullari tafsilotlari.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Foydalanuvchi hujjatlari -->
+          <div>
+            <h3 style="color: var(--accent-emerald); margin-bottom: 0.85rem;">👤 B. Foydalanuvchi hujjatlari (User Documentation)</h3>
+            <p style="font-size: 0.92rem;">Foydalanuvchiga tizimning ichki texnik sirlari kerak emas, lekin u funksional imkoniyatlarni bilishi shart:</p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">1. Tizimning maqsadi</h4>
+                <p style="margin:0; font-size:0.9rem;">Foydalanuvchi tizimdan nima maqsadda foydalanishini oddiy tilda tushunishi va bayon qila olishi uchun.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">2. Tizim cheklovlari</h4>
+                <p style="margin:0; font-size:0.9rem;">Tizim nimani bajara olmasligi haqida foydalanuvchini oldindan xabardor qilish.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">3. Qurilma va dasturiy ta’minot talablari</h4>
+                <p style="margin:0; font-size:0.9rem;">Foydalanuvchi kompyuterida tizim ishlashi uchun zarur minimal apparat va dasturiy muhit.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">4. Glossariy (Atamalar lug‘ati)</h4>
+                <p style="margin:0; font-size:0.9rem;">Hujjatlarda uchraydigan texnik atamalar bilan tanish bo‘lmagan oddiy foydalanuvchilar uchun izohli lug‘at.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">5. Tizimdan qanday foydalaniladi</h4>
+                <p style="margin:0; font-size:0.9rem;">Kiritiladigan ma’lumotlar turi, kiritish usuli va formati (masalan: narx kiritilganda nuqtadan keyin doim ikkita raqam yozish kerakmi?) hamda chiqarish ko‘rinishi.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">6. Ishga tushirish misollari</h4>
+                <p style="margin:0; font-size:0.9rem;">Tizim to‘g‘ri ishlaganda qanday ko‘rinishda bo‘lishini ko‘rsatuvchi <strong>skrinshotlar</strong> yoki ma’lumotlarni kiritish-chiqarish ekranlari.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">7. Xatolar haqidagi xabarlar</h4>
+                <p style="margin:0; font-size:0.9rem;">Xatoga nima sabab bo‘lgani va uni qanday hal etishni ko‘rsatuvchi, <strong>tushunarli tilda yozilgan</strong> xabarlar ro‘yxati.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">8. Nosozliklarni bartaraf etish qo‘llanmasi</h4>
+                <p style="margin:0; font-size:0.9rem;">Kichik muammolar yuzaga kelganda har safar texnik xodimni chaqirmasdan, foydalanuvchining o‘zi xatoni aniqlab hal qilishi uchun yo‘riqnoma.</p>
+              </div>
+              <div class="doc-item-card">
+                <h4 style="color: var(--accent-emerald);">9. Tez-tez beriladigan savollar (FAQ)</h4>
+                <p style="margin:0; font-size:0.9rem;">Ko‘pchilik foydalanuvchilarda uchraydigan odatiy qiyinchiliklar va ularning tayyor javoblari.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interaktiv solishtirish vidjeti -->
+        <div class="callout purple" style="margin-top: 1.5rem;">
+          <div class="callout-title">🔍 Interaktiv tahlil: Ikkala hujjatda ham uchraydigan va farqli bo‘limlar</div>
+          <p style="font-size: 0.9rem;">Quyidagi tugmalar yordamida hujjat qismlarini saralang (testlarda bu farq ko‘p so‘raladi!):</p>
+          <div class="compare-controls">
+            <button class="filter-btn active" data-docfilter="all">Barchasi (15 ta)</button>
+            <button class="filter-btn" data-docfilter="both">🟣 Ikkalasida ham bor (3 ta)</button>
+            <button class="filter-btn" data-docfilter="tech">🔵 Faqat Texnik hujjatda (6 ta)</button>
+            <button class="filter-btn" data-docfilter="user">🟢 Faqat Foydalanuvchi hujjatida (6 ta)</button>
+          </div>
+          <div class="matrix-grid" id="docMatrixGrid">
+            <div class="matrix-chip" data-scope="both">
+              <span class="scope-tag" style="color: var(--accent-purple);">Ikkalasida ham mavjud</span>
+              <strong>Tizimning maqsadi</strong>
+            </div>
+            <div class="matrix-chip" data-scope="both">
+              <span class="scope-tag" style="color: var(--accent-purple);">Ikkalasida ham mavjud</span>
+              <strong>Tizim cheklovlari</strong>
+            </div>
+            <div class="matrix-chip" data-scope="both">
+              <span class="scope-tag" style="color: var(--accent-purple);">Ikkalasida ham mavjud</span>
+              <strong>Qurilma va dasturiy ta’minot talablari</strong>
+            </div>
+            <div class="matrix-chip" data-scope="tech">
+              <span class="scope-tag" style="color: var(--accent-primary);">Faqat Texnik hujjat</span>
+              <strong>Tizim blok-sxemalari (arxitektura)</strong>
+            </div>
+            <div class="matrix-chip" data-scope="tech">
+              <span class="scope-tag" style="color: var(--accent-primary);">Faqat Texnik hujjat</span>
+              <strong>Dastur kodi</strong>
+            </div>
+            <div class="matrix-chip" data-scope="tech">
+              <span class="scope-tag" style="color: var(--accent-primary);">Faqat Texnik hujjat</span>
+              <strong>Izohlar (Kod ichida)</strong>
+            </div>
+            <div class="matrix-chip" data-scope="tech">
+              <span class="scope-tag" style="color: var(--accent-primary);">Faqat Texnik hujjat</span>
+              <strong>O‘zgaruvchan qiymatlar ro‘yxati</strong>
+            </div>
+            <div class="matrix-chip" data-scope="tech">
+              <span class="scope-tag" style="color: var(--accent-primary);">Faqat Texnik hujjat</span>
+              <strong>Fayl tuzilmasi</strong>
+            </div>
+            <div class="matrix-chip" data-scope="tech">
+              <span class="scope-tag" style="color: var(--accent-primary);">Faqat Texnik hujjat</span>
+              <strong>Validatsiya amallari</strong>
+            </div>
+            <div class="matrix-chip" data-scope="user">
+              <span class="scope-tag" style="color: var(--accent-emerald);">Faqat Foydalanuvchi hujjati</span>
+              <strong>Glossariy (Atamalar lug‘ati)</strong>
+            </div>
+            <div class="matrix-chip" data-scope="user">
+              <span class="scope-tag" style="color: var(--accent-emerald);">Faqat Foydalanuvchi hujjati</span>
+              <strong>Tizimdan qanday foydalaniladi</strong>
+            </div>
+            <div class="matrix-chip" data-scope="user">
+              <span class="scope-tag" style="color: var(--accent-emerald);">Faqat Foydalanuvchi hujjati</span>
+              <strong>Ishga tushirish misollari (skrinshot)</strong>
+            </div>
+            <div class="matrix-chip" data-scope="user">
+              <span class="scope-tag" style="color: var(--accent-emerald);">Faqat Foydalanuvchi hujjati</span>
+              <strong>Xatolar haqidagi xabarlar</strong>
+            </div>
+            <div class="matrix-chip" data-scope="user">
+              <span class="scope-tag" style="color: var(--accent-emerald);">Faqat Foydalanuvchi hujjati</span>
+              <strong>Nosozliklarni bartaraf etish qo‘llanmasi</strong>
+            </div>
+            <div class="matrix-chip" data-scope="user">
+              <span class="scope-tag" style="color: var(--accent-emerald);">Faqat Foydalanuvchi hujjati</span>
+              <strong>Tez-tez beriladigan savollar (FAQ)</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 7.06 Baholash va Xizmat ko'rsatish -->
+      <div class="card">
+        <span class="section-pill pill-emerald">7.06-mavzu • Baholash va Xizmat ko‘rsatish</span>
+        <h2>3. Tizimni baholash va xizmat ko‘rsatish (Maintenance)</h2>
+        <p>
+          Yangi axborot tizimi oddiy biznes-dastur sifatida ishlay boshlaganidan biroz vaqt o‘tgach, loyihani ko‘rib chiqish va <strong>baholash</strong> vaqti keladi.
+        </p>
+
+        <h3>A. Talab etilgan parametrlarga muvofiqlikni baholash</h3>
+        <ul>
+          <li><strong>Talab etilgan parametrlar:</strong> Yechim ishlab chiqilishidan oldin tizim tahlilchisi va buyurtmachi kelishib olgan vazifalar ro‘yxati. Yechim <em>barcha</em> talablar bajarilganidagina muvaffaqiyatli hisoblanadi.</li>
+          <li><strong>Sinov rejasi:</strong> Talablar bajarilgani va dasturiy ta’minot talab qilingan barcha vazifani bajarayotganini tasdiqlovchi dalillarni taqdim etish uchun tuziladi.</li>
+          <li><strong>Foydalanuvchilar fikrini o‘rganish:</strong> Tizim qanday ishlayotgani haqida oddiy foydalanuvchilardan fikr so‘raladi. Chunki <em>oddiy foydalanuvchilar kompyuter savodxonligiga ega sinovchilar o‘ylamagan muammolarni topadi</em>.</li>
+        </ul>
+
+        <h3>B. Cheklovlar, Funksional sinov va Zinapoya modeli</h3>
+        <p>
+          Talablar xususiyati va taqdim etilgan mahsulot o‘rtasidagi nomuvofiqliklar — <strong>cheklovlarni</strong> bartaraf etish zarur. Sinovning bu turi <strong>funksional sinov</strong> sifatida mashhur (u yechimning mukammalligini emas, balki o‘ziga qo‘yilgan barcha talablarga muvofiqligini isbotlaydi).
+        </p>
+        <div class="staircase-box">
+          <div class="step-node">1. Tahlil</div>
+          <div>➔</div>
+          <div class="step-node">2. Loyihalash</div>
+          <div>➔</div>
+          <div class="step-node">3. Ishlab chiqish</div>
+          <div>➔</div>
+          <div class="step-node">4. Sinov va Tatbiq</div>
+          <div>➔</div>
+          <div class="step-node active-step">5. Baholash (Istalgan bosqichga qaytish mumkin!)</div>
+        </div>
+        <p style="font-size: 0.92rem;">
+          <strong>Zinapoya modeli qoidasi:</strong> Muammolarni hal qilish yoki takomillashtirish uchun avvalgi <em>istalgan bosqichga</em> qaytish mumkin. O‘zgarishlarni kiritishda <strong>texnik hujjatlarga ishora qilish</strong> juda muhim va kiritilgan barcha o‘zgarishlarni qayd etish uchun hujjatlarni doimiy yangilab borish zarur.
+        </p>
+
+        <h3>C. Xizmat ko‘rsatishning uchta shakli (Maintenance)</h3>
+        <p>Tizimdagi o‘zgarishlarning uzluksiz jarayoni <strong>xizmat ko‘rsatish</strong> deb ataladi va uning 3 ta shakli mavjud:</p>
+
+        <div class="grid-3">
+          <div class="doc-item-card" style="border-top: 4px solid var(--accent-rose);">
+            <h4 style="color: var(--accent-rose);">1. Xatolarni tuzatish</h4>
+            <p style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">(Rejali / Tuzatuvchi xizmat ko‘rsatish)</p>
+            <p style="font-size: 0.92rem; margin:0;">
+              Har qanday murakkab dasturda ba’zan xatolar kuzatiladi. Dasturiy ta’minotdagi xatolar <strong>baglar (bugs)</strong> deb ataladi. Qo‘llab-quvvatlovchi xodimlar ushbu baglarni topadi va tuzatadi.
+            </p>
+          </div>
+          <div class="doc-item-card" style="border-top: 4px solid var(--accent-primary);">
+            <h4 style="color: var(--accent-primary);">2. Qo‘shimcha funksional imkoniyatlar</h4>
+            <p style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">(Moslashuvchan xizmat ko‘rsatish)</p>
+            <p style="font-size: 0.92rem; margin:0;">
+              Tashkilot tashqi muhiti o‘zgarganda yangi vazifalar qo‘shiladi. <em>Misol:</em> Imtihon kengashi faoliyatini boshqa mamlakatda boshlasa, natijalarni nomzod markazlariga emas, balki berilgan baholar tartibida chiqarish funksiyasi qo‘shiladi.
+            </p>
+          </div>
+          <div class="doc-item-card" style="border-top: 4px solid var(--accent-emerald);">
+            <h4 style="color: var(--accent-emerald);">3. Samaradorlikni yaxshilash</h4>
+            <p style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">(Mukammal xizmat ko‘rsatish)</p>
+            <p style="font-size: 0.92rem; margin:0;">
+              Foydalanuvchilar soni ko‘payganda tizimni tezlashtirish. <em>Misol:</em> Yuqori samaradorlikka ega serverlarga o‘tish yoki bog‘lanmagan fayllar o‘rniga <strong>relyatsion ma’lumotlar bazasidan</strong> foydalanish.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2-BO'LIM: DAFTAR UCHUN QISQA VA LO'NDA KONSPEKT
+         ====================================================================== -->
+    <section id="sec-konspekt" class="section-panel">
+      <div class="card no-print">
+        <div class="card-header-flex" style="margin-bottom: 0.5rem; border: none; padding: 0;">
+          <div>
+            <span class="section-pill pill-purple">Daftar uchun saralangan material</span>
+            <h2>Qisqacha nazariy konspekt</h2>
+          </div>
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button id="copyKonspektBtn" class="btn btn-primary">📋 Matnni nusxalash</button>
+            <button onclick="window.print()" class="btn btn-secondary">🖨️ Chop etish</button>
+          </div>
+        </div>
+        <p style="margin:0;">Quyidagi matn darslikdagi eng muhim ta’rif va qoidalardan tuzilgan bo‘lib, o‘quvchilar daftariga yozib olishi uchun mo‘ljallangan.</p>
+      </div>
+
+      <div class="notebook-sheet" id="konspektContent">
+        <p><strong>Mavzu: 7.05 Hujjatlashtirish va 7.06 Baholash</strong></p>
+        
+        <h3>1. Yangi tizimni qo‘llash (tatbiq etish) usullari:</h3>
+        <ul>
+          <li><strong>Tajriba tariqasida qo‘llash (Pilot):</strong> Tizim tashkilotning faqat bitta bo‘limida sinab ko‘riladi. Muvaffaqiyatli o‘tsa, to‘liq joriy etiladi. <em>Kamchiligi:</em> sinov bo‘limida ma’lumotlar zaxirasi bo‘lmaydi.</li>
+          <li><strong>Bevosita o‘tish (Direct):</strong> Eski tizim to‘xtatilib, darhol yangisi yoqiladi. Tez va arzon, lekin xato yuz bersa ma’lumotlar yo‘qoladi (zaxira yo‘q).</li>
+          <li><strong>Bosqichma-bosqich o‘tish (Phased):</strong> Tizim qismlarga bo‘lib joriy qilinadi. Xodimlarni o‘qitish qulay, biroq xato bo‘lgan qismda ma’lumot yo‘qolishi mumkin.</li>
+          <li><strong>Parallel ishga tushirish (Parallel):</strong> Eski va yangi tizim ma’lum muddat yonma-yon ishlaydi. Eng xavfsiz (eski tizim — zaxira), lekin eng qimmat va ko‘p vaqt oladigan usul.</li>
+        </ul>
+
+        <h3>2. Hujjatlashtirish turlari (Tizim ishlab chiqilayotgan vaqtda yaratiladi!):</h3>
+        <ul>
+          <li><strong>Texnik qo‘llanma</strong> — dasturchi va texnik xodimlar uchun: 1) Tizimning maqsadi; 2) Tizim cheklovlari; 3) Tizim blok-sxemalari (arxitekturasi); 4) Dastur kodi; 5) Kod ichidagi izohlar; 6) Qo‘llangan o‘zgaruvchilar ro‘yxati (nomi, sababi, turi); 7) Fayl tuzilmasi (kataklar turi va bog‘liqligi); 8) Qurilma va dasturiy ta’minotga minimal talablar; 9) Validatsiya amallari.</li>
+          <li><strong>Foydalanuvchi qo‘llanmasi</strong> — oddiy foydalanuvchilar uchun: 1) Tizimning maqsadi; 2) Tizim cheklovlari; 3) Qurilma va dasturiy talablar; 4) Glossariy (atamalar lug‘ati); 5) Tizimdan foydalanish (kirish/chiqish formatlari); 6) Ishga tushirish misollari (skrinshotlar); 7) Xatolar haqidagi tushunarli xabarlar; 8) Nosozliklarni bartaraf etish qo‘llanmasi; 9) FAQ (tez-tez beriladigan savollar).</li>
+        </ul>
+
+        <h3>3. Baholash va Xizmat ko‘rsatish:</h3>
+        <ul>
+          <li><strong>Baholash:</strong> Tizim boshida kelishilgan barcha <em>talab etilgan parametrlarga</em> javob berishini tekshirish. Buning uchun <strong>sinov rejasi</strong> tuziladi va oddiy foydalanuvchilar fikri o‘rganiladi.</li>
+          <li><strong>Funksional sinov:</strong> Tizimning mukammalligini emas, balki qo‘yilgan barcha talablarga muvofiqligini isbotlovchi sinov.</li>
+          <li><strong>Zinapoya modeli:</strong> Tizimni takomillashtirish uchun avvalgi istalgan bosqichga qaytish mumkin va har bir o‘zgarish hujjatlarda aks etishi shart.</li>
+          <li><strong>Xizmat ko‘rsatishning 3 shakli:</strong><br>
+            1) <em>Xatolarni tuzatish (rejali/tuzatuvchi)</em> — dasturdagi xatolar (<strong>baglar</strong>)ni topish va tuzatish;<br>
+            2) <em>Qo‘shimcha funksional imkoniyatlar (moslashuvchan)</em> — tashqi o‘zgarishlarga mos ravishda yangi vazifalar qo‘shish;<br>
+            3) <em>Samaradorlikni yaxshilash (mukammal)</em> — tizimni tezlashtirish (masalan, kuchliroq server o‘rnatish yoki bog‘lanmagan fayllardan <strong>relyatsion ma’lumotlar bazasiga</strong> o‘tish).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3-BO'LIM: 1-GURUH TESTI (100 BALLIK, ARALASHTIRILGAN JAVOBLAR)
+         ====================================================================== -->
+    <section id="sec-test1" class="section-panel">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="section-pill pill-blue">1-Guruh Nazorat Testi • 100 Ballik Tizim</span>
+            <h2>1-Guruh: Tizim hujjatlari va tatbiq etish tahlili</h2>
+          </div>
+          <button class="btn btn-secondary" onclick="initQuiz(1)">🔄 Savol va javoblarni aralashtirish</button>
+        </div>
+        <p>Har bir savol <strong>10 ball</strong> bilan baholanadi. Variantlar avtomatik tarzda aralashtirilgan bo‘lib, faqat mantiqiy tahlil orqali to‘g‘ri javobni topish mumkin.</p>
+
+        <div class="quiz-topbar">
+          <div class="stat-pill">📝 Savollar soni: 10 ta</div>
+          <div class="stat-pill">🏆 Maksimal ball: 100 ball</div>
+          <div class="stat-pill">⏱️ Vaqt: <span id="timer-1">00:00</span></div>
+        </div>
+
+        <div id="result-1" class="result-banner">
+          <div>
+            <h3 style="color:#fff; margin-bottom:0.35rem;" id="result-title-1">Natija</h3>
+            <p style="color:#e2e8f0; margin:0;" id="result-desc-1"></p>
+          </div>
+          <div class="score-circle">
+            <div id="score-val-1">0</div>
+            <span>100 BALLDAN</span>
+          </div>
+        </div>
+
+        <div id="quiz-container-1"></div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.25rem;">
+          <button class="btn btn-primary" onclick="submitQuiz(1)">✅ Testni yakunlash va natijani ko‘rish</button>
+          <button class="btn btn-secondary" onclick="initQuiz(1)">🔄 Qaytadan ishlash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4-BO'LIM: 2-GURUH TESTI (100 BALLIK, ARALASHTIRILGAN JAVOBLAR)
+         ====================================================================== -->
+    <section id="sec-test2" class="section-panel">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="section-pill pill-orange">2-Guruh Nazorat Testi • 100 Ballik Tizim</span>
+            <h2>2-Guruh: Baholash, sinov va xizmat ko‘rsatish tahlili</h2>
+          </div>
+          <button class="btn btn-secondary" onclick="initQuiz(2)">🔄 Savol va javoblarni aralashtirish</button>
+        </div>
+        <p>Har bir savol <strong>10 ball</strong> bilan baholanadi. Savollar darslikdagi chuqur holatlar va xizmat ko‘rsatish turlari asosida tuzilgan.</p>
+
+        <div class="quiz-topbar">
+          <div class="stat-pill">📝 Savollar soni: 10 ta</div>
+          <div class="stat-pill">🏆 Maksimal ball: 100 ball</div>
+          <div class="stat-pill">⏱️ Vaqt: <span id="timer-2">00:00</span></div>
+        </div>
+
+        <div id="result-2" class="result-banner">
+          <div>
+            <h3 style="color:#fff; margin-bottom:0.35rem;" id="result-title-2">Natija</h3>
+            <p style="color:#e2e8f0; margin:0;" id="result-desc-2"></p>
+          </div>
+          <div class="score-circle">
+            <div id="score-val-2">0</div>
+            <span>100 BALLDAN</span>
+          </div>
+        </div>
+
+        <div id="quiz-container-2"></div>
+
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.25rem;">
+          <button class="btn btn-primary" onclick="submitQuiz(2)">✅ Testni yakunlash va natijani ko‘rish</button>
+          <button class="btn btn-secondary" onclick="initQuiz(2)">🔄 Qaytadan ishlash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5-BO'LIM: AMALIY MASHQ (TIZIM TAHLILCHISI SIMULYATORI - 100 BALL)
+         ====================================================================== -->
+    <section id="sec-amaliy" class="section-panel">
+      <div class="card">
+        <div class="card-header-flex">
+          <div>
+            <span class="section-pill pill-emerald">Amaliy Laboratoriya • 100 Ballik Baholash</span>
+            <h2>Tizim tahlilchisi simulyatori</h2>
+          </div>
+          <div class="stat-pill" style="font-size: 1rem; color: var(--accent-emerald);">
+            Joriy ball: <span id="labScoreDisplay">0</span> / 100
+          </div>
+        </div>
+        <p>Siz axborot tizimlari bo‘yicha bosh tahlilchisiz. Quyidagi <strong>10 ta amaliy topshiriqni</strong> (har biri 10 ball) bajarib, loyihalar bo‘yicha to‘g‘ri muhandislik qarorlarini qabul qiling.</p>
+
+        <!-- A Qism: Qo'llash usulini tanlash (40 ball) -->
+        <h3 style="margin: 1.25rem 0 0.75rem; color: var(--accent-primary);">1-qism: Tashkilotlar uchun eng maqbul qo‘llash usulini tanlang (40 ball)</h3>
+        <div class="grid-2" id="labPartA"></div>
+
+        <!-- B Qism: Hujjatlar va Xizmat ko'rsatish diagnostikasi (60 ball) -->
+        <h3 style="margin: 1.75rem 0 0.75rem; color: var(--accent-orange);">2-qism: Hujjat bo‘limlari va Xizmat ko‘rsatish diagnostikasi (60 ball)</h3>
+        <div class="grid-2" id="labPartB"></div>
+
+        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+          <button class="btn btn-emerald" onclick="gradeLab()">📊 Amaliy mashqni tekshirish va ballni hisoblash</button>
+          <button class="btn btn-secondary" onclick="resetLab()">🔄 Barchasini tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6-BO'LIM: UYGA VAZIFA VA BAHOLASH MEZONLARI
+         ====================================================================== -->
+    <section id="sec-uyga" class="section-panel">
+      <div class="card">
+        <span class="section-pill pill-purple">Mustaqil Ta’lim • Uyga Vazifa</span>
+        <h2>Uyga vazifa topshiriqlari</h2>
+        <p>Darslikdagi <strong>7.05 va 7.06-mavzular</strong> bo‘yicha bilimlarni mustahkamlash uchun quyidagi 3 bosqichli uyga vazifani bajaring:</p>
+
+        <div class="grid-3">
+          <div class="doc-item-card" style="border-top: 4px solid var(--accent-primary);">
+            <h4>1-topshiriq (Nazariy — 30 ball)</h4>
+            <p style="font-size: 0.92rem;">
+              Daftardagi konspektni to‘liq o‘zlashtiring. <strong>Texnik qo‘llanma</strong> va <strong>Foydalanuvchi qo‘llanmasi</strong> o‘rtasidagi 3 ta umumiy hamda 6 tadan farqli jihatlarni jadval shaklida daftaringizga chizing.
+            </p>
+          </div>
+          <div class="doc-item-card" style="border-top: 4px solid var(--accent-orange);">
+            <h4 style="color: var(--accent-orange);">2-topshiriq (Tahliliy — 40 ball)</h4>
+            <p style="font-size: 0.92rem;">
+              Darslikdagi <strong>7.06-savol</strong> asosida: <em>"Maktab elektron kundaligi"</em> hamda <em>"Avia-chiptalar sotish tizimi"</em> uchun qaysi qo‘llash usuli (Parallel, Bevosita, Bosqichma-bosqich yoki Tajriba) mantiqiy to‘g‘ri ekanini va nima uchun boshqa usullar xavfli ekanini 5–6 gap bilan asoslab yozing.
+            </p>
+          </div>
+          <div class="doc-item-card" style="border-top: 4px solid var(--accent-emerald);">
+            <h4 style="color: var(--accent-emerald);">3-topshiriq (Ijodiy — 30 ball)</h4>
+            <p style="font-size: 0.92rem;">
+              O‘zingiz bilgan biror oddiy dastur (masalan, Kalkulyator yoki Telegram bot) uchun kichik <strong>Foydalanuvchi qo‘llanmasi</strong> loyihasini tuzing. Unda albatta: <em>Maqsad, Glossariy (3 ta atama), Xatolar xabari (2 ta misol)</em> va <em>FAQ (2 ta savol-javob)</em> bo‘lsin.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout emerald" style="margin-top: 1.5rem;">
+          <div class="callout-title">📏 O‘qituvchi uchun baholash mezonlari (Rubrika)</div>
+          <ul style="margin:0;">
+            <li><strong>86–100 ball (A’lo):</strong> Texnik va foydalanuvchi hujjatlari tarkibi xatosiz ajratilgan, qo‘llash usullarining kamchiliklari (ayniqsa ma’lumotlar zaxirasi masalasi) chuqur asoslangan.</li>
+            <li><strong>71–85 ball (Yaxshi):</strong> Nazariy konspekt to‘liq, tahliliy savolda to‘g‘ri usul tanlangan, biroq muqobil variantlarning kamchiliklari qisqaroq yoritilgan.</li>
+            <li><strong>55–70 ball (Qoniqarli):</strong> Asosiy ta’riflar yozilgan, lekin xizmat ko‘rsatish turlari yoki hujjat bo‘limlari qisman aralashtirib yuborilgan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Bildirishnoma -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT MANTIQI (TESTLAR, ARALASHTIRISH, SIMULYATOR, TAYMER)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. MAVZU (DARK / LIGHT MODE) VA TOAST BILDIRISHNOMA
+       ------------------------------------------------------------------------ */
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeText = document.getElementById('themeText');
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove('show');
+      }, 3200);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeIcon.textContent = isDark ? '🌙' : '☀️';
+      themeText.textContent = isDark ? 'Tungi rejim' : 'Kunduzgi rejim';
+    });
+
+    /* ------------------------------------------------------------------------
+       2. NAVIGATSIYA TABLARINI BOSHQARISH
+       ------------------------------------------------------------------------ */
+    const navTabs = document.querySelectorAll('.nav-tab');
+    const sectionPanels = document.querySelectorAll('.section-panel');
+
+    navTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        navTabs.forEach(t => t.classList.remove('active'));
+        sectionPanels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const targetId = tab.getAttribute('data-target');
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       3. INTERAKTIV HUJJATLAR SOLISHTIRISH FILTRI
+       ------------------------------------------------------------------------ */
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const matrixChips = document.querySelectorAll('.matrix-chip');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const scope = btn.getAttribute('data-docfilter');
+        matrixChips.forEach(chip => {
+          if (scope === 'all' || chip.getAttribute('data-scope') === scope) {
+            chip.style.display = 'flex';
+          } else {
+            chip.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       4. KONSPEKTNI NUSXALASH FUNKSIYASI (iFrame xavfsiz usul bilan)
+       ------------------------------------------------------------------------ */
+    document.getElementById('copyKonspektBtn').addEventListener('click', () => {
+      const text = document.getElementById('konspektContent').innerText;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('✅ Konspekt matni xotiraga nusxalandi! Endi uni istalgan joyga joylashtirishingiz mumkin.');
+      } catch (err) {
+        showToast('⚠️ Nusxalashda xatolik yuz berdi. Matnni belgilab Ctrl+C bosing.');
+      }
+      document.body.removeChild(textarea);
+    });
+
+    /* ------------------------------------------------------------------------
+       5. 1-GURUH VA 2-GURUH UCHUN MURAKKAB SAVOLLAR BAZASI
+       ------------------------------------------------------------------------ */
+    const quizData = {
+      1: [
+        {
+          q: "Nima uchun qo‘llanmalarni (ayniqsa texnik qo‘llanmani) tizim to‘liq bitgandan keyin emas, balki aynan ishlab chiqish jarayonida yaratish shart?",
+          options: [
+            "Yechim ustida bir nechta mutaxassis ishlagani sababli jamoaga aloqador har bir shaxs boshqalar nima qilayotganini aniq bilib borishi uchun",
+            "Buyurtmachi tashkilot rahbariyatiga har hafta dastur kodining hajmi oshib borayotganini hisobot shaklida topshirish majburiy bo‘lgani uchun",
+            "Dasturiy ta’minot litsenziyasini rasmiylashtirishda davlat standartlari faqat qoralama holatidagi hujjatlarni qabul qilgani uchun",
+            "Foydalanuvchilar tizim hali ishga tushmasdan turib kompyuter savodxonligi bo‘yicha imtihon topshirishlari zarur bo‘lgani uchun"
+          ],
+          correct: 0,
+          explanation: "Darslikning 7.05-bo‘limida ta’kidlanishicha, yechim ustida bir nechta odam ishlashi aniq va bunga aloqador har bir shaxs boshqalar nima qilayotganini bilishi shart."
+        },
+        {
+          q: "Quyidagi bo‘limlardan qaysi biri HAM texnik hujjatlarda, HAM foydalanuvchi hujjatlarida uchraydigan umumiy tarkibiy qism hisoblanadi?",
+          options: [
+            "Tizim cheklovlari hamda qurilma va dasturiy ta’minotga qo‘yiladigan talablar",
+            "Kiruvchi ma’lumotlarni tekshirishga oid validatsiya amallari va fayl tuzilmasi",
+            "Hujjatlarda uchraydigan texnik atamalar izohi keltirilgan glossariy bo‘limi",
+            "Qo‘llangan o‘zgaruvchan qiymatlar ro‘yxati va kod satrlari ichidagi izohlar"
+          ],
+          correct: 0,
+          explanation: "Tizimning maqsadi, tizim cheklovlari hamda qurilma va dasturiy ta’minotga talablar har ikkala hujjat tarkibiga kiradi. Validatsiya texnik hujjatga, glossariy esa foydalanuvchi hujjatiga xos."
+        },
+        {
+          q: "Texnik hujjatdagi «Qo‘llangan o‘zgaruvchan qiymatlar ro‘yxati» ikki muhim maqsadga xizmat qiladi. Birinchisi texnik xizmat ko‘rsatishda yordam berish bo‘lsa, ikkinchisi nima?",
+          options: [
+            "Dastur kodi davomida o‘zgaruvchan qiymatlar nomi takrorlanmasligini ta’minlash",
+            "Foydalanuvchi ekranga kiritadigan barcha ma’lumotlarning shifrlanishini nazorat qilish",
+            "Server xotirasida zaxira nusxalar yaratish uchun ajratilgan hajmni avtomatik qisqartirish",
+            "Tizimning blok-sxemalarini avtomatik tarzda dastur kodiga aylantirib berish"
+          ],
+          correct: 0,
+          explanation: "7.05-mavzuga ko‘ra, bu ro‘yxat texnik xodimga yordam berish va o‘zgaruvchan qiymatlar qaytarilmasligini (takrorlanmasligini) ta’minlash uchun xizmat qiladi."
+        },
+        {
+          q: "Tajriba tariqasida qo‘llash (Pilot) usulining asosiy kamchiligi nimadan iborat?",
+          options: [
+            "Sinov amaliyoti o‘tkazilgan bo‘limda muammo yuzaga kelsa, ushbu bo‘limda ma’lumotlar zaxirasi bo‘lmaydi",
+            "Sinovda ishtirok etgan xodimlar keyinchalik boshqa bo‘lim xodimlarini yangi tizimga o‘rgata olmaydi",
+            "Yangi tizimning funksiyalarini to‘liq sinab ko‘rish imkoniyati cheklangan bo‘ladi",
+            "Ma’lumotlarni bir vaqtning o‘zida ikkita tizimga kiritish zarurati tufayli xarajat keskin oshib ketadi"
+          ],
+          correct: 0,
+          explanation: "7.03-jadvalga muvofiq, tajriba tariqasida qo‘llashda muammo faqat bir bo‘limga ta’sir qiladi va xodimlar boshqalarni tayyorlaydi (afzallik), ammo muammo yuz bersa, sinov bo‘limida ma’lumotlar zaxirasi bo‘lmaydi (kamchilik)."
+        },
+        {
+          q: "Imtihon kengashi misolida mijoz natijalarni markazlarga elektron tarqatishni istagan, biroq tahlilchi texnik-iqtisodiy baholashdan so‘ng bu narx va muddatga ta’sir qilishi sababli rad etgan. Bu holat hujjatning qaysi bandida yoritiladi?",
+          options: [
+            "Tizim cheklovlari",
+            "Validatsiya amallari",
+            "Nosozliklarni bartaraf etish qo‘llanmasi",
+            "Fayl tuzilmasi"
+          ],
+          correct: 0,
+          explanation: "Dastlabki muhokamada ko‘rilgan, ammo narx yoki loyiha muddati tufayli tatbiq etilmay qolgan talablar «Tizim cheklovlari» bandida ko‘rsatiladi."
+        },
+        {
+          q: "Texnik hujjatdagi «Fayl tuzilmasi» bo‘limi qaysi holatda tizim ma’muri yoki dasturchi uchun eng zarur manbaga aylanadi?",
+          options: [
+            "Kelajakda fayl tuzilmasini o‘zgartirish yoki relyatsion ma’lumotlar bazasidagi jadvallar aloqasini qayta ko‘rib chiqish kerak bo‘lganda",
+            "Oddiy foydalanuvchi narx kiritish maydonida nuqtadan keyin nechta raqam yozish kerakligini unutib qo‘yganda",
+            "Tizim ishlayotgan kompyuterning operatsion tizimini yangi versiyaga almashtirish rejalashtirilganda",
+            "Foydalanuvchi ekranida kutilmagan xato xabari paydo bo‘lib, dasturni qayta ishga tushirish talab etilganda"
+          ],
+          correct: 0,
+          explanation: "Fayl tuzilmasi barcha kataklarning ma’lumot turlarini va fayllar orasidagi bog‘liqlikni aks ettiradi; kelajakda fayl tuzilmasi o‘zgartirilishi kerak bo‘lganda u o‘ta zarurdir."
+        },
+        {
+          q: "Foydalanuvchi hujjatlariga nima uchun «Nosozliklarni bartaraf etish qo‘llanmasi» kiritiladi?",
+          options: [
+            "Kichik muammolar yuzaga kelganda har safar texnik xodimni chaqirmasdan, foydalanuvchining o‘zi xatoni aniqlab hal qilishi uchun",
+            "Foydalanuvchi dastur kodidagi mantiqiy baglarni mustaqil ravishda tahrirlab, kompilyatsiya qilishi uchun",
+            "Yangi tizimni parallel ishga tushirish vaqtida eski tizimdagi zaxira fayllarni o‘chirib tashlash uchun",
+            "Tizim arxitekturasi va blok-sxemalaridagi o‘zgarishlarni texnik hujjatga avtomatik kiritish uchun"
+          ],
+          correct: 0,
+          explanation: "Darslikda ta’kidlanganidek, aks holda har safar kichik muammo yuz berganda texnik xodimni chaqirishga to‘g‘ri keladi."
+        },
+        {
+          q: "Qaysi qo‘llash usuli foydalanuvchilarga tizim bilan asta-sekin tanishish va har bir bosqichda xodimlarga mashg‘ulot o‘tish imkonini beradi, biroq xato yuz bergan qismda ma’lumot yo‘qolish xavfini saqlab qoladi?",
+          options: [
+            "Bosqichma-bosqich o‘tish (Phased implementation)",
+            "Parallel ishga tushirish (Parallel running)",
+            "Bevosita o‘tish (Direct changeover)",
+            "Tajriba tariqasida qo‘llash (Pilot running)"
+          ],
+          correct: 0,
+          explanation: "Bosqichma-bosqich o‘tishda xodimlarga har bir bosqichda mashg‘ulot o‘tish mumkin, lekin biror qismda xato yuz bersa, zaxira mavjud emasligi sababli ma’lumot yo‘qotiladi."
+        },
+        {
+          q: "Foydalanuvchi hujjatlaridagi «Tizimdan qanday foydalaniladi» bo‘limida qanday tafsilotlar aniq ko‘rsatilishi lozim?",
+          options: [
+            "Kiritiladigan ma’lumotlar turi, formati (masalan, narxda nuqtadan keyin ikkita raqam yozish) va chiqarish ko‘rinishi",
+            "Serverlar, tashqi qurilmalar, tarmoq va terminallarning o‘zaro fizik bog‘liqlik chizmalari",
+            "Dasturiy ta’minot ichida ishlatilgan barcha o‘zgaruvchilarning xotirada egallagan bayt hajmi",
+            "Tizimning texnik-iqtisodiy baholash hujjatida rad etilgan qo‘shimcha funksiyalar ro‘yxati"
+          ],
+          correct: 0,
+          explanation: "7.05-mavzudagi misolga ko‘ra, «Tizimdan qanday foydalaniladi» bo‘limida kiritish formati (masalan, narxda nuqtadan keyin doim ikkita raqam kiritish kerakmi?) va chiqarish ko‘rinishi tushuntiriladi."
+        },
+        {
+          q: "Tizim blok-sxemalari texnik hujjatlarda yana qanday nom bilan ataladi?",
+          options: [
+            "Tizim arxitekturasi",
+            "Glossariy",
+            "Sinov rejasi",
+            "Funksional spetsifikatsiya"
+          ],
+          correct: 0,
+          explanation: "Darslikda: «Tizim blok-sxemalari: to‘liq ma’lumot tizimini aks ettiradi va ayrim hollarda tizim arxitekturasi deb nomlanadi» deb ko‘rsatilgan."
+        }
+      ],
+      2: [
+        {
+          q: "Baholash jarayonida nima uchun kompyuter savodxonligiga ega maxsus sinovchilardan tashqari, oddiy foydalanuvchilardan ham tizim haqida fikr so‘rash muhim?",
+          options: [
+            "Oddiy foydalanuvchilar ko‘pincha professional sinovchilar xayoliga ham kelmagan amaliy muammolarni topadilar",
+            "Oddiy foydalanuvchilar dastur kodidagi sintaktik va mantiqiy xatolarni professional sinovchilardan tezroq tuzatadilar",
+            "Sinovchilar faqat apparat qurilmalarini tekshiradi, dasturiy ta’minotni esa faqat foydalanuvchilar sinaydi",
+            "Buyurtmachi tashkilot shartnomaga ko‘ra sinovchilar xulosasini yuridik hujjat sifatida tan olmaydi"
+          ],
+          correct: 0,
+          explanation: "7.06-mavzuda aytilishicha, odatda foydalanuvchilar kompyuter savodxonligiga ega sinovchilar o‘ylamagan muammolarni topadi."
+        },
+        {
+          q: "«Funksional sinov» tushunchasining asl mohiyati nimadan iborat?",
+          options: [
+            "Yechimning mutlaq mukammalligini emas, balki o‘ziga qo‘yilgan barcha talablarga muvofiq ekanini isbotlash",
+            "Tizimning eng yuqori yuklama ostida server xotirasini qanchalik tez to‘ldirishini aniqlash",
+            "Foydalanuvchi qo‘llanmasidagi skrinshotlarning haqiqiy ekran ko‘rinishiga mosligini tekshirish",
+            "Eski tizimdagi barcha ma’lumotlarni yangi relyatsion ma’lumotlar bazasiga ko‘chirish tezligini o‘lchash"
+          ],
+          correct: 0,
+          explanation: "Darslikka ko‘ra: «Funksional sinov yechimning mukammalligini yoki u eng yaxshi usulda amalga oshirilayotganini isbotlamasa-da, o‘ziga qo‘yilgan barcha talablarga muvofiq ekanidan dalolat beradi»."
+        },
+        {
+          q: "Imtihon kengashi o‘z faoliyatini boshqa mamlakatda boshlaganligi sababli, natijalarni nomzod markazlariga emas, balki berilgan baholar tartibida taqdim etish funksiyasi qo‘shildi. Bu xizmat ko‘rsatishning qaysi shakli?",
+          options: [
+            "Qo‘shimcha funksional imkoniyatlar (moslashuvchan xizmat ko‘rsatish)",
+            "Samaradorlikni yaxshilash (mukammal xizmat ko‘rsatish)",
+            "Xatolarni tuzatish (rejali xizmat ko‘rsatish)",
+            "Parallel ishga tushirish (zaxira xizmat ko‘rsatish)"
+          ],
+          correct: 0,
+          explanation: "Tashkilot faoliyati kengayishi yoki tashqi muhit o‘zgarishi sababli yangi vazifa qo‘shilishi — moslashuvchan xizmat ko‘rsatish (qo‘shimcha funksional imkoniyatlar) hisoblanadi."
+        },
+        {
+          q: "Tashkilotda foydalanuvchilar soni keskin ortgani sababli bog‘lanmagan fayllar o‘rniga relyatsion ma’lumotlar bazasiga o‘tildi va kuchliroq serverlar o‘rnatildi. Bu qaysi xizmat ko‘rsatish turiga kiradi?",
+          options: [
+            "Samaradorlikni yaxshilash (mukammal xizmat ko‘rsatish)",
+            "Xatolarni tuzatish (rejali xizmat ko‘rsatish)",
+            "Qo‘shimcha funksional imkoniyatlar (moslashuvchan xizmat ko‘rsatish)",
+            "Bevosita o‘tish (tezkor xizmat ko‘rsatish)"
+          ],
+          correct: 0,
+          explanation: "Jarayonlarni tezlashtirish, kuchliroq serverlarga o‘tish yoki relyatsion ma’lumotlar bazasidan foydalanish — samaradorlikni yaxshilash (mukammal xizmat ko‘rsatish) misolidir."
+        },
+        {
+          q: "Zinapoya modeli (7.01-rasm) baholash va takomillashtirish bosqichida tizim tahlilchisiga qanday imkoniyat beradi?",
+          options: [
+            "Muammolarni hal qilish yoki takomillashtirish uchun avvalgi istalgan bosqichga orqaga qaytish imkonini beradi",
+            "Faqat eng birinchi tahlil bosqichiga qaytib, loyihani noldan boshlashni majburiy qilib qo‘yadi",
+            "Texnik hujjatlarni yangilamasdan turib dastur kodiga to‘g‘ridan-to‘g‘ri o‘zgartirish kiritishga ruxsat beradi",
+            "Baholash bosqichi tugagandan so‘ng tizimda hech qanday o‘zgarish qilish mumkin emasligini bildiradi"
+          ],
+          correct: 0,
+          explanation: "7.06-mavzuda ta’kidlanishicha, muammolarni hal qilish yoki takomillashtirish uchun avvalgi istalgan bosqichga qaytish mumkin."
+        },
+        {
+          q: "Dasturiy ta’minot ishlayotgan vaqtda aniqlanadigan ichki dasturiy xatolar informatika tilida nima deb ataladi va ularni bartaraf etish qaysi xizmat turiga kiradi?",
+          options: [
+            "Baglar deb ataladi; Xatolarni tuzatish (rejali xizmat ko‘rsatish) turiga kiradi",
+            "Cheklovlar deb ataladi; Samaradorlikni yaxshilash turiga kiradi",
+            "Validatsiyalar deb ataladi; Moslashuvchan xizmat ko‘rsatish turiga kiradi",
+            "Glossariylar deb ataladi; Funksional sinov turiga kiradi"
+          ],
+          correct: 0,
+          explanation: "Dasturiy ta’minotdagi xatolar «baglar» deb ataladi va ularni topib tuzatish «Xatolarni tuzatish (rejali xizmat ko‘rsatish)» shakliga kiradi."
+        },
+        {
+          q: "Tizimni takomillashtirish jarayonida o‘zgarishlar kiritilgandan so‘ng bajarilishi shart bo‘lgan eng muhim hujjatlashtirish talabi qaysi?",
+          options: [
+            "O‘zgarish kiritishda texnik hujjatlarga ishora qilish va kiritilgan barcha o‘zgarishlarni qayd etish uchun hujjatlarni yangilab borish",
+            "Eski texnik hujjatlarni butunlay yo‘q qilib, faqat foydalanuvchi uchun yangi FAQ ro‘yxatini chop etish",
+            "O‘zgaruvchan qiymatlar ro‘yxatini o‘chirib, ularning o‘rniga yangi sinov rejasini yozib qo‘yish",
+            "Foydalanuvchi hujjatlaridagi skrinshotlarni olib tashlab, ularning o‘rniga dastur kodini joylashtirish"
+          ],
+          correct: 0,
+          explanation: "7.06-mavzuga ko‘ra: «O‘zgarishlarni kiritishda texnik hujjatlarga ishora qilish juda muhim. Shuningdek, kiritilgan barcha o‘zgarishlarni qayd etish uchun hujjatlarni yangilab borish zarur»."
+        },
+        {
+          q: "Yechim qachon to‘liq muvaffaqiyatli deb hisoblanadi?",
+          options: [
+            "Ishlab chiqilishidan oldin mijoz va tahlilchi kelishib olgan barcha talab etilgan parametrlar to‘liq bajarilganidagina",
+            "Dasturiy ta’minot hech qanday texnik hujjatsiz ham kompyuterda tez ishga tushganidagina",
+            "Foydalanuvchilar soni ikki barobar oshib, yangi server sotib olishga ehtiyoj tug‘ilganidagina",
+            "Tizimning faqat birinchi bo‘limdagi tajriba sinovi xatosiz yakunlanganidagina"
+          ],
+          correct: 0,
+          explanation: "7.06-mavzu: «Yechim barcha talablar bajarilganidagina muvaffaqiyatli hisoblanadi»."
+        },
+        {
+          q: "Quyidagi usullardan qaysi ikkitasida xato yuz bergan taqdirda «ma’lumotlar zaxirasi mavjud emasligi» sababli ma’lumot yo‘qotilishi kamchilik sifatida qayd etilgan?",
+          options: [
+            "Bevosita o‘tish va Bosqichma-bosqich o‘tish",
+            "Parallel ishga tushirish va Bevosita o‘tish",
+            "Parallel ishga tushirish va Bosqichma-bosqich o‘tish",
+            "Faqat Parallel ishga tushirish usulida"
+          ],
+          correct: 0,
+          explanation: "7.03-jadvalga ko‘ra, Bevosita o‘tishda ham, Bosqichma-bosqich o‘tishda ham (shuningdek, Tajriba usulining sinov bo‘limida) zaxira yo‘qligi sababli ma’lumot yo‘qotilishi mumkin. Faqat Parallel ishga tushirishda eski tizim zaxira vazifasini bajaradi."
+        },
+        {
+          q: "Sinov rejasi baholash bosqichida nima maqsadda tuziladi?",
+          options: [
+            "Talablar bajarilgani va dasturiy ta’minot undan talab qilingan barcha vazifani bajarayotganini tasdiqlovchi dalillarni taqdim etish uchun",
+            "Tashkilot xodimlarining kompyuter savodxonligi darajasini aniqlab, ularga oylik maosh belgilash uchun",
+            "Yangi tizimni joriy etishda parallel ishga tushirish xarajatlarini kamaytirish uchun",
+            "Dastur kodidagi izohlarni foydalanuvchi tushunadigan oddiy tilga tarjima qilish uchun"
+          ],
+          correct: 0,
+          explanation: "7.06-mavzu: «Sinov rejasi talablar bajarilgani va dasturiy ta’minot undan talab qilingan barcha narsani bajarayotganini tasdiqlovchi dalillarni taqdim etish uchun tuziladi»."
+        }
+      ]
+    };
+
+    /* Aralashtirish algoritmi (Fisher-Yates) */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const activeQuizState = { 1: [], 2: [] };
+    const timers = { 1: null, 2: null };
+    const secondsElapsed = { 1: 0, 2: 0 };
+
+    function startTimer(groupNum) {
+      clearInterval(timers[groupNum]);
+      secondsElapsed[groupNum] = 0;
+      const el = document.getElementById(`timer-${groupNum}`);
+      el.textContent = "00:00";
+      timers[groupNum] = setInterval(() => {
+        secondsElapsed[groupNum]++;
+        const mins = String(Math.floor(secondsElapsed[groupNum] / 60)).padStart(2, '0');
+        const secs = String(secondsElapsed[groupNum] % 60).padStart(2, '0');
+        el.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function initQuiz(groupNum) {
+      const container = document.getElementById(`quiz-container-${groupNum}`);
+      const resultBanner = document.getElementById(`result-${groupNum}`);
+      resultBanner.classList.remove('visible');
+      container.innerHTML = '';
+
+      // Savollar va har bir savol ichidagi variantlarni aralashtirish
+      const shuffledQuestions = shuffleArray(quizData[groupNum]).map(item => {
+        const mappedOptions = item.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.correct
+        }));
+        return {
+          q: item.q,
+          explanation: item.explanation,
+          options: shuffleArray(mappedOptions)
+        };
+      });
+
+      activeQuizState[groupNum] = shuffledQuestions;
+
+      shuffledQuestions.forEach((qObj, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `g${groupNum}-qcard-${qIdx}`;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        let optionsHtml = '';
+        qObj.options.forEach((opt, oIdx) => {
+          optionsHtml += `
+            <label class="option-label" id="g${groupNum}-q${qIdx}-opt${oIdx}">
+              <input type="radio" name="g${groupNum}-q${qIdx}" value="${oIdx}" />
+              <span><strong>${letters[oIdx]})</strong> ${opt.text}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-title">
+            <span class="q-num">${qIdx + 1}</span>
+            <div>${qObj.q}</div>
+          </div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          <div class="explanation-box" id="g${groupNum}-exp-${qIdx}">
+            <strong>💡 Izoh:</strong> ${qObj.explanation}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      startTimer(groupNum);
+    }
+
+    function submitQuiz(groupNum) {
+      const questions = activeQuizState[groupNum];
+      let answeredCount = 0;
+      let score = 0;
+
+      questions.forEach((qObj, qIdx) => {
+        const selected = document.querySelector(`input[name="g${groupNum}-q${qIdx}"]:checked`);
+        if (selected) answeredCount++;
+      });
+
+      if (answeredCount < questions.length) {
+        showToast(`⚠️ Iltimos, barcha savollarga javob bering! (${answeredCount}/${questions.length} ta belgilangan)`);
+        return;
+      }
+
+      clearInterval(timers[groupNum]);
+
+      questions.forEach((qObj, qIdx) => {
+        const card = document.getElementById(`g${groupNum}-qcard-${qIdx}`);
+        const expBox = document.getElementById(`g${groupNum}-exp-${qIdx}`);
+        const selectedInput = document.querySelector(`input[name="g${groupNum}-q${qIdx}"]:checked`);
+        const chosenIdx = parseInt(selectedInput.value, 10);
+
+        // Barcha radio tugmalarni bloklash
+        const allInputs = card.querySelectorAll('input[type="radio"]');
+        allInputs.forEach(inp => inp.disabled = true);
+
+        qObj.options.forEach((opt, oIdx) => {
+          const label = document.getElementById(`g${groupNum}-q${qIdx}-opt${oIdx}`);
+          if (opt.isCorrect) {
+            label.classList.add('correct-opt');
+          } else if (oIdx === chosenIdx && !opt.isCorrect) {
+            label.classList.add('wrong-opt');
+          }
+        });
+
+        if (qObj.options[chosenIdx].isCorrect) {
+          score += 10;
+          card.classList.add('answered-correct');
+        } else {
+          card.classList.add('answered-wrong');
+        }
+
+        expBox.classList.add('visible');
+      });
+
+      const banner = document.getElementById(`result-${groupNum}`);
+      const titleEl = document.getElementById(`result-title-${groupNum}`);
+      const descEl = document.getElementById(`result-desc-${groupNum}`);
+      const valEl = document.getElementById(`score-val-${groupNum}`);
+
+      valEl.textContent = score;
+      if (score >= 90) {
+        titleEl.textContent = `🎉 Ajoyib natija! (${groupNum}-guruh)`;
+        descEl.textContent = "Siz mavzuning eng chuqur nazariy jihatlarini mukammal o‘zlashtirgansiz!";
+      } else if (score >= 70) {
+        titleEl.textContent = `👏 Yaxshi natija! (${groupNum}-guruh)`;
+        descEl.textContent = "Ko‘pchilik savollarga to‘g‘ri javob berdingiz. Qizil bilan belgilangan savollar izohini o‘qib chiqing.";
+      } else {
+        titleEl.textContent = `📚 Yana bir bor takrorlash tavsiya etiladi (${groupNum}-guruh)`;
+        descEl.textContent = "Nazariya va Konspekt bo‘limlarini qayta ko‘rib chiqib, testni qaytadan ishlang.";
+      }
+
+      banner.classList.add('visible');
+      banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`✅ ${groupNum}-guruh testi yakunlandi: ${score} / 100 ball!`);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. AMALIY MASHQ (TIZIM TAHLILCHISI SIMULYATORI - 100 BALL)
+       ------------------------------------------------------------------------ */
+    const labScenariosA = [
+      {
+        id: "labA1",
+        title: "1-holat: Markaziy bankning to‘lov tizimi",
+        desc: "Bank kuniga millionlab moliyaviy tranzaksiyalarni amalga oshiradi. Birorta ham ma’lumot yo‘qolishiga yoki to‘xtab qolishiga aslo yo‘l qo‘yib bo‘lmaydi, byudjet va xodimlar yetarli.",
+        answer: "parallel",
+        hint: "Eng xavfsiz usul — Parallel ishga tushirish! Chunki yangi tizim to‘liq ishonchni oqlamaguncha eski tizim zaxira sifatida yonma-yon ishlab turadi."
+      },
+      {
+        id: "labA2",
+        title: "2-holat: 45 ta filialga ega supermarketlar tarmog‘i",
+        desc: "Yangi kassa va ombor dasturini birdaniga hamma do‘konda yoqish xavfli. Avval faqat 1 ta filialda 2 hafta sinab ko‘rib, o‘sha filial xodimlari orqali qolgan 44 ta filialni o‘qitish rejalashtirildi.",
+        answer: "pilot",
+        hint: "Tajriba tariqasida qo‘llash (Pilot)! Bitta bo‘limda sinab ko‘riladi va sinovda qatnashgan xodimlar keyin qolganlarni tayyorlaydi."
+      },
+      {
+        id: "labA3",
+        title: "3-holat: Kichik o‘quv markazi davomat dasturi",
+        desc: "O‘quv markazida bor-yo‘g‘i 3 ta kompyuter bor. Eski dastur juma kuni kechqurun o‘chirilib, dushanba kuni ertalabdan darhol yangi dasturda ish boshlanadi (tezkor va arzon).",
+        answer: "direct",
+        hint: "Bevosita o‘tish (Direct)! Kichik tizimlarda eng kam vaqt va kam harakat talab qiladigan tezkor usul."
+      },
+      {
+        id: "labA4",
+        title: "4-holat: Yirik universitetning axborot tizimi",
+        desc: "Tizim juda katta: avval 1-oyda «Qabul» moduli, 2-oyda «Kutubxona» moduli, 3-oyda «Baholash» moduli joriy qilinib, talaba va o‘qituvchilar asta-sekin o‘qitiladi.",
+        answer: "phased",
+        hint: "Bosqichma-bosqich o‘tish (Phased)! Foydalanuvchilarga tizim bilan sekin-asta tanishish va har bosqichda mashg‘ulot o‘tish imkonini beradi."
+      }
+    ];
+
+    const labTasksB = [
+      {
+        id: "labB1",
+        title: "5-topshiriq: Hujjat tasnifi",
+        desc: "«Dastur kodidagi har bir o‘zgaruvchining nomi, ma’lumot turi va takrorlanmasligini ta’minlovchi jadval» qaysi hujjatga kiradi?",
+        options: [
+          { val: "tech", text: "Texnik hujjatlar" },
+          { val: "user", text: "Foydalanuvchi hujjatlari" },
+          { val: "both", text: "Ikkala hujjatda ham bor" }
+        ],
+        answer: "tech",
+        hint: "O‘zgaruvchan qiymatlar ro‘yxati faqat dasturchi va texnik xodimlar uchun mo‘ljallangan Texnik hujjatga kiradi."
+      },
+      {
+        id: "labB2",
+        title: "6-topshiriq: Hujjat tasnifi",
+        desc: "«Tizimdagi murakkab texnik atamalarni oddiy odam tushunadigan tilda izohlovchi Glossariy bo‘limi» qaysi hujjatda bo‘ladi?",
+        options: [
+          { val: "tech", text: "Texnik hujjatlar" },
+          { val: "user", text: "Foydalanuvchi hujjatlari" },
+          { val: "both", text: "Ikkala hujjatda ham bor" }
+        ],
+        answer: "user",
+        hint: "Glossariy atamalar bilan tanish bo‘lmagan foydalanuvchilar uchun Foydalanuvchi hujjatiga kiritiladi."
+      },
+      {
+        id: "labB3",
+        title: "7-topshiriq: Hujjat tasnifi",
+        desc: "«Tizimning maqsadi va tizim cheklovlari» qaysi hujjat tarkibidan joy oladi?",
+        options: [
+          { val: "tech", text: "Faqat Texnik hujjatlarda" },
+          { val: "user", text: "Faqat Foydalanuvchi hujjatlarida" },
+          { val: "both", text: "Ikkala hujjatda ham mavjud" }
+        ],
+        answer: "both",
+        hint: "Tizim maqsadi, cheklovlari va qurilma/dastur talablari ham texnik, ham foydalanuvchi hujjatida bo‘ladi."
+      },
+      {
+        id: "labB4",
+        title: "8-topshiriq: Xizmat ko‘rsatish diagnostikasi",
+        desc: "Hisobot chiqarish tugmasi bosilganda dastur kutilmaganda yopilib qolmoqda (kodda mantiqiy bag topildi). Dasturchilar uni tuzatdi. Bu qaysi xizmat turi?",
+        options: [
+          { val: "corrective", text: "Xatolarni tuzatish (rejali/tuzatuvchi)" },
+          { val: "adaptive", text: "Qo‘shimcha funksional imkoniyatlar (moslashuvchan)" },
+          { val: "perfective", text: "Samaradorlikni yaxshilash (mukammal)" }
+        ],
+        answer: "corrective",
+        hint: "Dasturdagi baglarni topish va tuzatish — Xatolarni tuzatish (rejali xizmat ko‘rsatish) deyiladi."
+      },
+      {
+        id: "labB5",
+        title: "9-topshiriq: Xizmat ko‘rsatish diagnostikasi",
+        desc: "Soliq qonunchiligida yangi QQS stavkasi joriy etilgani sababli buxgalteriya dasturiga yangi hisob-kitob moduli qo‘shildi. Bu qaysi xizmat turi?",
+        options: [
+          { val: "corrective", text: "Xatolarni tuzatish (rejali/tuzatuvchi)" },
+          { val: "adaptive", text: "Qo‘shimcha funksional imkoniyatlar (moslashuvchan)" },
+          { val: "perfective", text: "Samaradorlikni yaxshilash (mukammal)" }
+        ],
+        answer: "adaptive",
+        hint: "Tashqi muhit va qonunchilik o‘zgarishiga mos ravishda yangi funksiyalar qo‘shish — Moslashuvchan xizmat ko‘rsatish."
+      },
+      {
+        id: "labB6",
+        title: "10-topshiriq: Xizmat ko‘rsatish diagnostikasi",
+        desc: "Mijozlar bazasi 10 barobar oshib, tizim sekin ishlay boshladi. Muammoni hal qilish uchun oddiy fayllar o‘rniga relyatsion ma’lumotlar bazasi va kuchli server o‘rnatildi.",
+        options: [
+          { val: "corrective", text: "Xatolarni tuzatish (rejali/tuzatuvchi)" },
+          { val: "adaptive", text: "Qo‘shimcha funksional imkoniyatlar (moslashuvchan)" },
+          { val: "perfective", text: "Samaradorlikni yaxshilash (mukammal)" }
+        ],
+        answer: "perfective",
+        hint: "Relyatsion ma’lumotlar bazasiga o‘tish va kuchli serverlar orqali tezlikni oshirish — Samaradorlikni yaxshilash (mukammal xizmat)."
+      }
+    ];
+
+    function renderLab() {
+      const partA = document.getElementById('labPartA');
+      const partB = document.getElementById('labPartB');
+      partA.innerHTML = '';
+      partB.innerHTML = '';
+
+      labScenariosA.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'doc-item-card';
+        div.innerHTML = `
+          <h4>${item.title}</h4>
+          <p style="font-size:0.9rem; margin-bottom:0.5rem;">${item.desc}</p>
+          <select class="lab-select" id="${item.id}">
+            <option value="">-- Qo‘llash usulini tanlang --</option>
+            <option value="pilot">Tajriba tariqasida qo‘llash (Pilot)</option>
+            <option value="direct">Bevosita o‘tish (Direct)</option>
+            <option value="phased">Bosqichma-bosqich o‘tish (Phased)</option>
+            <option value="parallel">Parallel ishga tushirish (Parallel)</option>
+          </select>
+          <div class="lab-feedback" id="fb-${item.id}"></div>
+        `;
+        partA.appendChild(div);
+      });
+
+      labTasksB.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'doc-item-card';
+        let opts = `<option value="">-- Javobni tanlang --</option>`;
+        item.options.forEach(o => {
+          opts += `<option value="${o.val}">${o.text}</option>`;
+        });
+        div.innerHTML = `
+          <h4 style="color: var(--accent-orange);">${item.title}</h4>
+          <p style="font-size:0.9rem; margin-bottom:0.5rem;">${item.desc}</p>
+          <select class="lab-select" id="${item.id}">
+            ${opts}
+          </select>
+          <div class="lab-feedback" id="fb-${item.id}"></div>
+        `;
+        partB.appendChild(div);
+      });
+    }
+
+    function gradeLab() {
+      const allItems = [...labScenariosA, ...labTasksB];
+      let totalScore = 0;
+      let filled = 0;
+
+      allItems.forEach(item => {
+        const sel = document.getElementById(item.id);
+        if (sel.value !== "") filled++;
+      });
+
+      if (filled < allItems.length) {
+        showToast(`⚠️ Barcha 10 ta amaliy topshiriqni belgilang! (${filled}/10 ta bajarilgan)`);
+        return;
+      }
+
+      allItems.forEach(item => {
+        const sel = document.getElementById(item.id);
+        const fb = document.getElementById(`fb-${item.id}`);
+        fb.classList.remove('ok', 'err');
+        if (sel.value === item.answer) {
+          totalScore += 10;
+          fb.classList.add('ok');
+          fb.innerHTML = `✅ <strong>To‘g‘ri (+10 ball)!</strong> ${item.hint}`;
+        } else {
+          fb.classList.add('err');
+          fb.innerHTML = `❌ <strong>Noto‘g‘ri (0 ball).</strong> ${item.hint}`;
+        }
+      });
+
+      document.getElementById('labScoreDisplay').textContent = totalScore;
+      showToast(`🧪 Amaliy mashq baholandi: ${totalScore} / 100 ball!`);
+    }
+
+    function resetLab() {
+      renderLab();
+      document.getElementById('labScoreDisplay').textContent = '0';
+      showToast('🔄 Amaliy mashq maydonlari tozalandi.');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. SAHIFA YUKLANGANDA BARCHA MODULLARNI ISHGA TUSHIRISH
+       ------------------------------------------------------------------------ */
+    window.addEventListener('DOMContentLoaded', () => {
+      initQuiz(1);
+      initQuiz(2);
+      renderLab();
+    });
+  </script>
+</body>
+</html>
